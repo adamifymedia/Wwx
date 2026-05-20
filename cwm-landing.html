@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0d0b" />
+<title>CWM — Waste Clearance Essex &amp; Cambridge | Same Day Collections</title>
+<meta name="description" content="Complete Waste Management Ltd — same-day waste clearance across Essex and Cambridge. Licensed, insured, fast quotes. Send a photo, get a price." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a0d0b;
+    --bg-2:#11140f;
+    --line:#242823;
+    --line-2:#2f3429;
+    --text:#ecefe8;
+    --text-dim:#a3a99c;
+    --text-mute:#6f7468;
+    --green:#2DD45F;
+    --green-2:#1fb84d;
+    --whatsapp:#25D366;
+    --r-md:14px;
+    --r-lg:18px;
+    --r-xl:26px;
+    --shadow-1:0 6px 22px rgba(0,0,0,.45);
+    --shadow-2:0 14px 40px rgba(0,0,0,.55);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  body{overflow-x:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+  ::selection{background:var(--green);color:#0a0d0b;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 18px;}
+
+  /* subtle grain */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;mix-blend-mode:overlay;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px),radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:3px 3px,7px 7px;background-position:0 0,1px 2px;}
+
+  /* top status bar */
+  .topbar{position:relative;z-index:5;background:#000;border-bottom:1px solid #1a1d18;font-size:13px;color:var(--text-dim);}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px;max-width:var(--maxw);margin:0 auto;}
+  .topbar .live{display:inline-flex;align-items:center;gap:8px;color:#cfd3c7;font-weight:500;}
+  .topbar .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(45,212,95,.18);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(45,212,95,.18);}50%{box-shadow:0 0 0 7px rgba(45,212,95,0);}}
+  .topbar .areas{color:var(--text-mute);}
+  .topbar .areas b{color:#cfd3c7;font-weight:600;}
+  @media (max-width:520px){.topbar .areas{display:none;}}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,13,11,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:44px;width:auto;border-radius:6px;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.05;}
+  .brand-text .b1{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.5px;font-size:18px;color:#fff;}
+  .brand-text .b2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600;}
+  .nav-phone{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--green);color:#06140b;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(45,212,95,.35);transition:transform .15s ease;}
+  .nav-phone:active{transform:scale(.97);}
+  .nav-phone svg{width:15px;height:15px;}
+  @media (max-width:520px){.brand-text .b1{font-size:15px;}.brand-text .b2{font-size:10px;}.brand img{height:38px;}.nav-phone .long{display:none;}}
+
+  /* logo fallback */
+  .logo-mark{display:none;width:46px;height:46px;border-radius:8px;background:#000;color:var(--green);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;align-items:center;justify-content:center;letter-spacing:1px;border:1px solid #1a1d18;}
+  .brand img.fail + .logo-mark{display:inline-flex;}
+  .brand img.fail{display:none;}
+
+  /* hero */
+  .hero{position:relative;padding:34px 0 26px;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 80% 0%, rgba(45,212,95,.15), transparent 60%),radial-gradient(50% 40% at 0% 100%, rgba(45,212,95,.08), transparent 70%);z-index:0;}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:28px;}
+  @media (min-width:900px){.hero{padding:60px 0 50px;}.hero-inner{grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:rgba(45,212,95,.10);border:1px solid rgba(45,212,95,.28);color:#bff0cc;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+  .eyebrow .pip{width:6px;height:6px;border-radius:50%;background:var(--green);}
+  h1.hero-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(40px,9vw,76px);line-height:.95;letter-spacing:-.5px;margin:14px 0;text-transform:uppercase;}
+  h1.hero-h .acc{color:var(--green);}
+  h1.hero-h .line{display:block;}
+  .hero-sub{font-size:17px;color:var(--text-dim);max-width:540px;margin:0 0 22px;}
+  .cta-row{display:flex;flex-direction:column;gap:10px;max-width:420px;}
+  @media (min-width:480px){.cta-row{flex-direction:row;max-width:none;flex-wrap:wrap;}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;border-radius:14px;font-weight:700;font-size:15.5px;letter-spacing:.01em;transition:transform .15s ease,box-shadow .2s ease,background .2s ease;white-space:nowrap;}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--green);color:#06140b;box-shadow:0 8px 26px rgba(45,212,95,.32),inset 0 1px 0 rgba(255,255,255,.25);}
+  .btn-primary:hover{background:#33e068;}
+  .btn-ghost{background:#1a1e19;color:#fff;border:1px solid var(--line-2);}
+  .btn-ghost:hover{background:#1f241e;}
+  .btn svg{width:18px;height:18px;flex:none;}
+  .micro-row{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:20px;color:var(--text-dim);font-size:13.5px;}
+  .micro-row span{display:inline-flex;align-items:center;gap:8px;}
+  .micro-row svg{width:15px;height:15px;color:var(--green);}
+
+  /* hero visual — stylised van scene */
+  .hero-visual{position:relative;aspect-ratio:4/3;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(180deg,#1c211b 0%,#0e110d 100%);border:1px solid var(--line-2);box-shadow:var(--shadow-2);min-height:280px;}
+  .hero-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 60px);}
+  .hv-skyline{position:absolute;left:0;right:0;bottom:38%;height:30%;background:linear-gradient(180deg,transparent,rgba(45,212,95,.04) 60%,transparent),repeating-linear-gradient(90deg,#161a14 0 22px,#1a1f17 22px 26px,#14181201 26px 70px);mask-image:linear-gradient(180deg,#000 60%,transparent);opacity:.55;}
+  .hv-ground{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#14181200,#0a0d0b 90%),repeating-linear-gradient(90deg,#0f120e 0 80px,#11140f 80px 160px);}
+  .hv-van{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:78%;max-width:520px;}
+  .hv-badge{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(10,13,11,.7);backdrop-filter:blur(6px);border:1px solid var(--line-2);font-size:12px;font-weight:600;color:#cfd3c7;}
+  .hv-badge .d{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(45,212,95,.2);}
+  .hv-card{position:absolute;bottom:14px;right:14px;left:14px;background:rgba(15,18,14,.85);border:1px solid var(--line-2);backdrop-filter:blur(8px);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;}
+  .hv-card .ic{width:38px;height:38px;border-radius:10px;background:rgba(45,212,95,.15);color:var(--green);display:grid;place-items:center;flex:none;}
+  .hv-card .ic svg{width:20px;height:20px;}
+  .hv-card .t1{font-weight:700;font-size:14px;}
+  .hv-card .t2{font-size:12px;color:var(--text-mute);margin-top:2px;}
+  .hv-card .price{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--green);}
+
+  /* trust strip */
+  .trust{background:#0e110d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;}
+  @media (min-width:720px){.trust-grid{grid-template-columns:repeat(5,1fr);}}
+  .trust-item{display:flex;align-items:center;gap:10px;padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:#dfe3d8;}
+  @media (min-width:720px){.trust-item{border-bottom:0;}}
+  .trust-item:last-child{border-right:0;}
+  .trust-item svg{width:18px;height:18px;color:var(--green);flex:none;}
+
+  /* sections */
+  section{padding:54px 0;position:relative;}
+  @media (min-width:900px){section{padding:80px 0;}}
+  .sec-head{margin-bottom:30px;}
+  .sec-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px;}
+  .sec-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1;letter-spacing:-.3px;margin:0 0 10px;text-transform:uppercase;}
+  .sec-sub{color:var(--text-dim);max-width:620px;font-size:16px;}
+
+  /* services */
+  .services{background:linear-gradient(180deg,var(--bg) 0%,#0c0f0b 100%);}
+  .svc-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:600px){.svc-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (min-width:980px){.svc-grid{grid-template-columns:repeat(3,1fr);}}
+  .svc{position:relative;background:#13160f;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 20px 20px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease;}
+  .svc:hover{transform:translateY(-3px);border-color:#3a4233;background:#161a13;}
+  .svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);transform:scaleY(.25);transform-origin:top;transition:transform .25s ease;}
+  .svc:hover::before{transform:scaleY(1);}
+  .svc-ic{width:48px;height:48px;border-radius:12px;background:rgba(45,212,95,.10);border:1px solid rgba(45,212,95,.25);display:grid;place-items:center;margin-bottom:14px;}
+  .svc-ic svg{width:24px;height:24px;color:var(--green);}
+  .svc h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;letter-spacing:.01em;margin:0 0 6px;color:#fff;text-transform:uppercase;}
+  .svc p{margin:0;color:var(--text-dim);font-size:14.5px;}
+  .svc-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:var(--green);}
+  .svc-link svg{width:13px;height:13px;}
+
+  /* before/after */
+  .ba{background:#0c0f0b;}
+  .ba-cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px;}
+  @media (min-width:760px){.ba-cards{grid-template-columns:1fr 1fr;}}
+  .ba-card{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-2);background:#0e110d;aspect-ratio:4/3;box-shadow:var(--shadow-1);}
+  .ba-card .label{position:absolute;top:14px;left:14px;z-index:3;padding:6px 12px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.15em;font-size:14px;background:#000;color:#fff;border:1px solid #2a2e25;}
+  .ba-card.after .label{background:var(--green);color:#06140b;border-color:transparent;}
+  .ba-before-scene{position:absolute;inset:0;background:linear-gradient(180deg,#1b1f17 0%,#0e110d 75%);}
+  .ba-after-scene{position:absolute;inset:0;background:linear-gradient(180deg,#2a3026 0%,#14181201 70%,#0e110d 100%);}
+  .ba-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;}
+  .ba-meta{position:absolute;bottom:12px;left:14px;right:14px;z-index:3;display:flex;align-items:center;gap:10px;color:#dfe3d8;font-size:13px;font-weight:600;}
+  .ba-meta .ico{width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.55);display:grid;place-items:center;}
+  .ba-meta .ico svg{width:13px;height:13px;color:var(--green);}
+  .ba-caption{margin-top:16px;color:var(--text-mute);font-size:13px;text-align:center;}
+
+  /* why */
+  .why{background:linear-gradient(180deg,#0c0f0b 0%,var(--bg) 100%);}
+  .why-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:600px){.why-grid{grid-template-columns:1fr 1fr;}}
+  @media (min-width:980px){.why-grid{grid-template-columns:repeat(5,1fr);}}
+  .why-item{background:#13160f;border:1px solid var(--line);border-radius:var(--r-md);padding:18px 16px;display:flex;flex-direction:column;gap:8px;}
+  .why-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;color:var(--green);line-height:1;}
+  .why-item h4{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:#fff;}
+  .why-item p{margin:0;color:var(--text-dim);font-size:14px;}
+
+  /* reviews */
+  .reviews{background:#0c0f0b;}
+  .rev-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px;padding:14px 16px;background:#13160f;border:1px solid var(--line);border-radius:var(--r-md);}
+  .rev-top .score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;color:#fff;line-height:1;}
+  .rev-top .stars{display:inline-flex;gap:2px;color:#FFC53D;}
+  .rev-top .stars svg{width:18px;height:18px;}
+  .rev-top .label{color:var(--text-dim);font-size:13.5px;}
+  .rev-top .label b{color:#fff;font-weight:700;}
+  .rev-top .gbadge{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-mute);}
+  .rev-top .gbadge svg{width:18px;height:18px;}
+  .rev-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:760px){.rev-grid{grid-template-columns:1fr 1fr;}}
+  @media (min-width:1080px){.rev-grid{grid-template-columns:repeat(3,1fr);}}
+  .review{background:#13160f;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:10px;}
+  .rev-head{display:flex;align-items:center;gap:10px;}
+  .rev-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#06140b;background:var(--green);flex:none;}
+  .rev-name{font-weight:700;font-size:14.5px;line-height:1.2;}
+  .rev-when{color:var(--text-mute);font-size:12.5px;margin-top:2px;}
+  .review .stars{display:inline-flex;gap:2px;color:#FFC53D;margin-top:2px;}
+  .review .stars svg{width:14px;height:14px;}
+  .rev-body{color:#cfd3c7;font-size:14.5px;line-height:1.55;}
+
+  /* contact / quote */
+  .contact{background:radial-gradient(60% 50% at 0% 0%,rgba(45,212,95,.10),transparent 60%),linear-gradient(180deg,var(--bg) 0%,#0c0f0b 100%);}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+  @media (min-width:920px){.contact-grid{grid-template-columns:1.05fr 1fr;gap:36px;}}
+  .contact-quick{display:flex;flex-direction:column;gap:12px;}
+  .quick-btn{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r-md);background:#13160f;border:1px solid var(--line);transition:border-color .2s ease,background .2s ease,transform .15s ease;text-align:left;}
+  .quick-btn:hover{border-color:#3a4233;background:#161a13;}
+  .quick-btn:active{transform:translateY(1px);}
+  .qb-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;}
+  .qb-ic.call{background:var(--green);color:#06140b;}
+  .qb-ic.wa{background:var(--whatsapp);color:#06140b;}
+  .qb-ic.mail{background:#1c211b;color:var(--green);border:1px solid var(--line-2);}
+  .qb-ic svg{width:22px;height:22px;}
+  .qb-t1{font-size:13px;color:var(--text-mute);text-transform:uppercase;letter-spacing:.1em;font-weight:600;}
+  .qb-t2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;letter-spacing:.01em;color:#fff;line-height:1.05;margin-top:3px;}
+  .qb-arrow{margin-left:auto;color:var(--text-mute);}
+  .qb-arrow svg{width:20px;height:20px;}
+  .hours{margin-top:6px;padding:14px 16px;border-radius:var(--r-md);background:#10130e;border:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:13.5px;flex-wrap:wrap;}
+  .hours .live{display:inline-flex;align-items:center;gap:8px;color:#cfd3c7;font-weight:600;}
+  .hours .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(45,212,95,.18);}
+  .hours .grey{color:var(--text-mute);}
+
+  .form-card{background:#13160f;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 20px;box-shadow:var(--shadow-2);}
+  .form-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.01em;}
+  .form-card .fsub{color:var(--text-dim);font-size:14px;margin:0 0 18px;}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .field label{font-size:12.5px;color:var(--text-dim);font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+  .field input,.field textarea{width:100%;padding:14px;border-radius:10px;background:#0c0f0b;border:1px solid var(--line-2);color:#fff;font-family:inherit;font-size:15.5px;line-height:1.4;transition:border-color .15s ease,background .15s ease;}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--green);background:#0e120e;box-shadow:0 0 0 3px rgba(45,212,95,.12);}
+  .field textarea{min-height:88px;resize:vertical;}
+
+  .upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px;border:1.5px dashed #353a2e;border-radius:12px;background:#0c0f0b;color:var(--text-dim);font-size:13.5px;text-align:center;transition:border-color .15s ease,background .15s ease,color .15s ease;cursor:pointer;}
+  .upload:hover{border-color:var(--green);background:#0e120e;color:#fff;}
+  .upload svg{width:24px;height:24px;color:var(--green);}
+  .upload b{color:#fff;font-weight:700;}
+  .upload input{display:none;}
+  .upload-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px;color:var(--green);justify-content:center;}
+  .upload-list span{padding:3px 8px;border-radius:6px;background:rgba(45,212,95,.10);border:1px solid rgba(45,212,95,.25);}
+
+  .submit{width:100%;margin-top:6px;padding:17px 20px;border-radius:12px;background:var(--green);color:#06140b;font-weight:800;font-size:16px;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(45,212,95,.32);transition:transform .15s ease,background .2s ease;}
+  .submit:hover{background:#33e068;}
+  .submit:active{transform:translateY(1px);}
+  .submit svg{width:18px;height:18px;}
+  .form-mini{font-size:12.5px;color:var(--text-mute);margin-top:12px;text-align:center;}
+  .form-sent{display:none;text-align:center;padding:30px 10px;}
+  .form-sent.show{display:block;}
+  .form-sent .tick{width:64px;height:64px;border-radius:50%;background:rgba(45,212,95,.15);border:1.5px solid var(--green);color:var(--green);display:grid;place-items:center;margin:0 auto 16px;}
+  .form-sent .tick svg{width:30px;height:30px;}
+  .form-sent h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;margin:0 0 6px;text-transform:uppercase;}
+  .form-sent p{color:var(--text-dim);font-size:14.5px;margin:0 0 16px;}
+
+  /* footer */
+  footer{padding:30px 0 110px;background:#08090a;border-top:1px solid var(--line);text-align:center;color:var(--text-mute);font-size:13px;}
+  @media (min-width:720px){footer{padding-bottom:40px;}}
+  footer .brand{justify-content:center;margin-bottom:14px;}
+  footer .row{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;margin-bottom:12px;}
+  footer .row a{color:#cfd3c7;font-weight:600;}
+  footer .row a:hover{color:var(--green);}
+  footer .legal{color:var(--text-mute);font-size:12px;}
+
+  /* sticky mobile cta */
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,13,11,.7),rgba(10,13,11,.96) 30%);backdrop-filter:blur(10px);border-top:1px solid var(--line);}
+  @media (min-width:720px){.mobile-bar{display:none;}}
+  .mb-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;font-weight:700;font-size:14.5px;}
+  .mb-call{background:var(--green);color:#06140b;box-shadow:0 6px 18px rgba(45,212,95,.32);}
+  .mb-wa{background:var(--whatsapp);color:#06140b;box-shadow:0 6px 18px rgba(37,211,102,.32);}
+  .mb-btn svg{width:18px;height:18px;}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="live"><span class="dot"></span> Taking jobs today</span>
+    <span class="areas"><b>Essex</b> · <b>Cambridge</b> · surrounding areas</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="Complete Waste Management home">
+      <img src="cwm-logo.jpg" alt="CWM Complete Waste Management Ltd logo" onerror="this.classList.add('fail')" />
+      <span class="logo-mark" aria-hidden="true">CWM</span>
+      <span class="brand-text">
+        <span class="b1">Complete Waste Management</span>
+        <span class="b2">Essex · Cambridge</span>
+      </span>
+    </a>
+    <a class="nav-phone" href="tel:07523280964" aria-label="Call 07523 280964">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="long">07523 280964</span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow"><span class="pip"></span> Same-day collections · 7 days a week</span>
+      <h1 class="hero-h">
+        <span class="line">Waste Cleared</span>
+        <span class="line"><span class="acc">Fast.</span> No Hassle.</span>
+      </h1>
+      <p class="hero-sub">Houses, gardens, builders waste, full strip-outs — we turn up, load it up, and dispose of it properly. Covering Essex, Cambridge and surrounding areas.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Send Photos For A Fast Quote
+        </a>
+        <a class="btn btn-ghost" href="tel:07523280964">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 07523 280964
+        </a>
+      </div>
+
+      <div class="micro-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Licensed waste carrier</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Fully insured</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Clear pricing, no hidden fees</span>
+      </div>
+    </div>
+
+    <!-- Van scene -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-skyline"></div>
+      <div class="hv-ground"></div>
+      <span class="hv-badge"><span class="d"></span> Van on the way</span>
+
+      <svg class="hv-van" viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="260" cy="222" rx="220" ry="10" fill="rgba(0,0,0,.55)"/>
+        <rect x="60" y="80" width="340" height="120" rx="10" fill="#0f120e" stroke="#2DD45F" stroke-width="2"/>
+        <line x1="160" y1="86" x2="160" y2="194" stroke="#1c211b" stroke-width="2"/>
+        <line x1="260" y1="86" x2="260" y2="194" stroke="#1c211b" stroke-width="2"/>
+        <rect x="180" y="106" width="160" height="64" rx="6" fill="#0a0d0b" stroke="#2DD45F" stroke-width="1.5"/>
+        <text x="260" y="133" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="26" fill="#2DD45F" letter-spacing="2">CWM</text>
+        <text x="260" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#ecefe8" letter-spacing="2">WASTE CLEARANCE</text>
+        <text x="260" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="8" fill="#a3a99c" letter-spacing="1.5">07523 280964</text>
+        <path d="M400,80 L470,80 L500,130 L500,200 L400,200 Z" fill="#13160f" stroke="#2DD45F" stroke-width="2"/>
+        <path d="M408,90 L468,90 L490,130 L408,130 Z" fill="#1c211b" stroke="#2a2e25" stroke-width="1"/>
+        <rect x="492" y="158" width="10" height="14" rx="2" fill="#FFE9A8"/>
+        <rect x="430" y="160" width="14" height="3" rx="1.5" fill="#2a2e25"/>
+        <circle cx="130" cy="200" r="24" fill="#0a0d0b" stroke="#2a2e25" stroke-width="2"/>
+        <circle cx="130" cy="200" r="10" fill="#1c211b"/>
+        <circle cx="430" cy="200" r="24" fill="#0a0d0b" stroke="#2a2e25" stroke-width="2"/>
+        <circle cx="430" cy="200" r="10" fill="#1c211b"/>
+        <rect x="60" y="190" width="20" height="14" rx="2" fill="#2a2e25"/>
+        <g opacity=".5">
+          <circle cx="45" cy="180" r="10" fill="#2a2e25"/>
+          <circle cx="30" cy="170" r="7" fill="#2a2e25"/>
+          <circle cx="20" cy="158" r="5" fill="#2a2e25"/>
+        </g>
+      </svg>
+
+      <div class="hv-card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="t1">Same-day pick-up</div>
+          <div class="t2">Slots available today &amp; tomorrow</div>
+        </div>
+        <div class="price">£/load</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Licensed Waste Carrier</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Fully Insured</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Same Day Collections</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Fast Quotes</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Essex &amp; Cambridge</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">What we clear</div>
+      <h2 class="sec-h">Any rubbish, any size — sorted.</h2>
+      <p class="sec-sub">From a single sofa to a full house strip-out. If it needs clearing, we'll have it gone.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>Waste Clearance</h3>
+        <p>General rubbish, single items, bagged waste, fly-tips. Loaded into the van and gone the same day.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><rect x="10" y="14" width="4" height="6"/></svg></div>
+        <h3>House Clearance</h3>
+        <p>Whole-house clears, probate, end of tenancy. We empty everything, sweep up, leave it ready.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M7 7c0 3 5 3 5 0"/><path d="M17 9c0 3-5 3-5 0"/><path d="M7 14c0 3 5 3 5 0"/><path d="M17 16c0 3-5 3-5 0"/></svg></div>
+        <h3>Garden Clearance</h3>
+        <p>Bushes, branches, turf, old furniture, sheds. Bagged or loose, we take the lot.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l5-4 5 4v12"/><path d="M15 20v-6h4v6"/><path d="M8 12h2"/><path d="M8 16h2"/></svg></div>
+        <h3>Builders Waste</h3>
+        <p>Rubble, plasterboard, timber, off-cuts. Site clears for trades — quick turnaround, properly disposed.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <h3>Strip Out &amp; Demolition</h3>
+        <p>Kitchens, bathrooms, full interior strip-outs. We rip out, clear out, sweep up.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
+        <h3>All Rubbish Undertaken</h3>
+        <p>If it's not on this list, we still take it. Send a photo and we'll tell you straight.</p>
+        <a class="svc-link" href="#quote">Get a price <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Real jobs</div>
+      <h2 class="sec-h">Before &amp; After</h2>
+      <p class="sec-sub">A garden clearance from last week — a skip's worth of waste, gone in under two hours.</p>
+    </div>
+
+    <div class="ba-cards">
+      <div class="ba-card before">
+        <span class="label">BEFORE</span>
+        <div class="ba-before-scene"></div>
+        <svg class="ba-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="0" y="150" width="400" height="6" fill="#2a2e25"/>
+          <g opacity=".7">
+            <rect x="20" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="80" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="140" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="200" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="260" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="320" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="380" y="120" width="6" height="36" fill="#2a2e25"/>
+          </g>
+          <path d="M0,300 L0,210 Q60,170 110,200 Q150,160 200,190 Q260,150 310,195 Q360,170 400,210 L400,300 Z" fill="#3a2f1c" opacity=".85"/>
+          <path d="M0,300 L0,235 Q80,210 140,225 Q200,205 260,230 Q330,210 400,235 L400,300 Z" fill="#2a2114"/>
+          <ellipse cx="60" cy="220" rx="34" ry="22" fill="#1a1d18"/>
+          <ellipse cx="100" cy="210" rx="22" ry="14" fill="#0e110d"/>
+          <rect x="140" y="195" width="46" height="36" rx="3" fill="#5a4a2c" transform="rotate(-8 163 213)"/>
+          <rect x="200" y="200" width="40" height="28" rx="3" fill="#6b3a2c" transform="rotate(6 220 214)"/>
+          <ellipse cx="270" cy="218" rx="38" ry="18" fill="#1a1d18"/>
+          <ellipse cx="330" cy="215" rx="28" ry="16" fill="#23201a"/>
+          <rect x="40" y="190" width="80" height="6" fill="#7a5d36" transform="rotate(-12 80 193)"/>
+          <rect x="220" y="180" width="70" height="6" fill="#7a5d36" transform="rotate(8 255 183)"/>
+          <rect x="290" y="200" width="60" height="5" fill="#5a4427" transform="rotate(-6 320 202)"/>
+          <rect x="170" y="225" width="14" height="8" fill="#7a3a2c"/>
+          <rect x="186" y="230" width="10" height="6" fill="#5a2a20"/>
+          <rect x="60" y="240" width="12" height="7" fill="#7a3a2c"/>
+          <rect x="300" y="235" width="16" height="9" fill="#5a2a20"/>
+          <circle cx="20" cy="265" r="3" fill="#3a3024"/>
+          <circle cx="380" cy="270" r="4" fill="#3a3024"/>
+          <circle cx="155" cy="270" r="2" fill="#3a3024"/>
+          <circle cx="245" cy="275" r="3" fill="#3a3024"/>
+        </svg>
+        <div class="ba-meta">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          09:42 — Job booked from Facebook message
+        </div>
+      </div>
+
+      <div class="ba-card after">
+        <span class="label">AFTER</span>
+        <div class="ba-after-scene"></div>
+        <svg class="ba-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="0" y="150" width="400" height="6" fill="#2a2e25"/>
+          <g opacity=".7">
+            <rect x="20" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="80" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="140" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="200" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="260" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="320" y="120" width="6" height="36" fill="#2a2e25"/>
+            <rect x="380" y="120" width="6" height="36" fill="#2a2e25"/>
+          </g>
+          <rect x="0" y="156" width="400" height="144" fill="#1a1f17"/>
+          <g opacity=".4">
+            <line x1="0" y1="200" x2="400" y2="200" stroke="#262b21" stroke-width="1"/>
+            <line x1="0" y1="240" x2="400" y2="240" stroke="#262b21" stroke-width="1"/>
+            <line x1="0" y1="280" x2="400" y2="280" stroke="#262b21" stroke-width="1"/>
+          </g>
+          <path d="M50 260 Q200 240 350 265" stroke="rgba(45,212,95,.18)" stroke-width="2" fill="none"/>
+          <g transform="translate(310,180)">
+            <circle r="22" fill="rgba(45,212,95,.15)" stroke="#2DD45F" stroke-width="2"/>
+            <polyline points="-9 0 -2 8 11 -6" stroke="#2DD45F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <div class="ba-meta">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          11:18 — Cleared, swept, gone
+        </div>
+      </div>
+    </div>
+
+    <p class="ba-caption">Got something similar? Send us a photo — we'll quote you back in minutes.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Why CWM</div>
+      <h2 class="sec-h">No messing about.</h2>
+      <p class="sec-sub">We're a local team. We answer the phone, we turn up, and we leave the place properly tidy.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <h4>Fast Response</h4>
+        <p>Most quotes back within 10 minutes during the day.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <h4>Reliable</h4>
+        <p>We give you a time and we turn up at that time.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <h4>No Hidden Costs</h4>
+        <p>Price quoted is the price paid. Always.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <h4>Proper Disposal</h4>
+        <p>Licensed carrier — recycled where possible, paperwork on request.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">05</div>
+        <h4>Easy Process</h4>
+        <p>Send a photo, get a price, book a slot. That's it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">What people say</div>
+      <h2 class="sec-h">Reviews from real jobs.</h2>
+    </div>
+
+    <div class="rev-top">
+      <div class="score">4.9</div>
+      <div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <div class="label">Based on <b>local customer reviews</b></div>
+      </div>
+      <div class="gbadge">
+        <svg viewBox="0 0 24 24" fill="none"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.28 1.4-1.11 2.59-2.36 3.39v2.82h3.81c2.22-2.05 3.57-5.07 3.57-8.45z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.81-2.82c-1.06.71-2.41 1.13-4.12 1.13-3.17 0-5.86-2.14-6.82-5.02H1.25v3.07A11.997 11.997 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.18 14.38c-.24-.71-.38-1.47-.38-2.25s.14-1.54.38-2.25V6.81H1.25A11.997 11.997 0 0 0 0 12.13c0 1.95.47 3.79 1.25 5.32l3.93-3.07z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.36.61 4.61 1.79l3.41-3.41C17.95 1.17 15.24 0 12 0A11.997 11.997 0 0 0 1.25 6.81l3.93 3.07C6.14 6.89 8.83 4.75 12 4.75z"/></svg>
+        Verified locally
+      </div>
+    </div>
+
+    <div class="rev-grid">
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#FFD66B;">DK</div>
+          <div>
+            <div class="rev-name">Dean K.</div>
+            <div class="rev-when">Garden clearance · Chelmsford</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Messaged in the morning and they came same day. Proper nice lads, took everything from the back garden including the old shed. No fuss.</p>
+      </div>
+
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#9CD7FF;">SP</div>
+          <div>
+            <div class="rev-name">Sarah P.</div>
+            <div class="rev-when">House clearance · Cambridge</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Used them for my mum's house after she passed. Was dreading it. They were really respectful, got it all done in a day. Honestly so grateful.</p>
+      </div>
+
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#FFA7A1;">MJ</div>
+          <div>
+            <div class="rev-name">Marcus J.</div>
+            <div class="rev-when">Builders waste · Romford</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Cheaper than a skip and a lot less hassle. Sent a few pictures of the rubble pile, had a price back in 15 mins. Will use again on the next site.</p>
+      </div>
+
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#B6E2A1;">LT</div>
+          <div>
+            <div class="rev-name">Leanne T.</div>
+            <div class="rev-when">Single item · Brentwood</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Just an old corner sofa I couldn't shift. Council wanted a week's wait, these came round in a couple of hours for a fair price. Easy.</p>
+      </div>
+
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#E2C4FF;">AM</div>
+          <div>
+            <div class="rev-name">Aaron M.</div>
+            <div class="rev-when">Strip out · Saffron Walden</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Used them for a full kitchen rip out at one of our rentals. In and out in a few hours, took everything down to the bare walls. Sound team.</p>
+      </div>
+
+      <div class="review">
+        <div class="rev-head">
+          <div class="rev-av" style="background:#FFD66B;">JR</div>
+          <div>
+            <div class="rev-name">Jay R.</div>
+            <div class="rev-when">Garage clearance · Colchester</div>
+          </div>
+        </div>
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 17,15 18.5,22 12,18.5 5.5,22 7,15 2,9.5 9,9"/></svg>
+        </div>
+        <p class="rev-body">Garage hadn't been touched in about 20 years. Thought it'd be a nightmare. They cleared the lot, swept it out, took it all away. 10/10.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / QUOTE -->
+<section class="contact" id="quote">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Get a price</div>
+      <h2 class="sec-h">Send Photos For A Fast Quote</h2>
+      <p class="sec-sub">Drop us a photo on WhatsApp or fill in the form — we'll come back with a price the same day, usually within minutes.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-quick">
+        <a class="quick-btn" href="tel:07523280964" aria-label="Call CWM on 07523 280964">
+          <div class="qb-ic call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <div class="qb-t1">Call us</div>
+            <div class="qb-t2">07523 280964</div>
+          </div>
+          <div class="qb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+
+        <a class="quick-btn" href="https://wa.me/447523280964?text=Hi%20CWM%2C%20I%27ve%20got%20some%20waste%20to%20clear%20-%20can%20I%20send%20a%20photo%20for%20a%20quote%3F" target="_blank" rel="noopener" aria-label="Message CWM on WhatsApp">
+          <div class="qb-ic wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.05-.3-.15-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.45.15-.6.15-.15.3-.4.45-.6.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.7-1-2.3-.27-.6-.55-.52-.75-.53h-.65c-.2 0-.55.08-.84.4-.3.3-1.1 1.07-1.1 2.6 0 1.55 1.13 3.05 1.28 3.27.15.2 2.2 3.37 5.35 4.72.75.3 1.33.48 1.78.62.75.24 1.43.2 1.97.12.6-.1 1.8-.74 2.05-1.45.26-.7.26-1.32.18-1.45-.07-.13-.27-.2-.57-.35zM12 2C6.5 2 2 6.5 2 12c0 1.77.46 3.43 1.27 4.87L2 22l5.27-1.38A9.95 9.95 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></div>
+          <div>
+            <div class="qb-t1">WhatsApp · fastest</div>
+            <div class="qb-t2">Send a photo direct</div>
+          </div>
+          <div class="qb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+
+        <a class="quick-btn" href="mailto:infocwm@icloud.com?subject=Waste%20clearance%20quote%20request" aria-label="Email CWM">
+          <div class="qb-ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="qb-t1">Email</div>
+            <div class="qb-t2">infocwm@icloud.com</div>
+          </div>
+          <div class="qb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </a>
+
+        <div class="hours">
+          <span class="live"><span class="dot"></span> Open now</span>
+          <span class="grey">Mon–Sat 7am–7pm · Sun on request</span>
+        </div>
+      </div>
+
+      <form class="form-card" id="quoteForm" novalidate>
+        <div id="formInner">
+          <h3>Get your price</h3>
+          <p class="fsub">Three quick details and a photo. We'll come back to you fast.</p>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" placeholder="First name" autocomplete="given-name" required />
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="07…" autocomplete="tel" inputmode="tel" required />
+          </div>
+
+          <div class="field">
+            <label for="f-need">What needs clearing?</label>
+            <textarea id="f-need" name="need" placeholder="e.g. Garden waste, old sofa, builders rubble in back yard…" required></textarea>
+          </div>
+
+          <div class="field">
+            <label>Photos (optional but helps)</label>
+            <label class="upload" for="f-photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <div><b>Tap to add photos</b> &nbsp;·&nbsp; or drag &amp; drop</div>
+              <input id="f-photos" name="photos" type="file" accept="image/*" multiple capture="environment" />
+              <div class="upload-list" id="uploadList" aria-live="polite"></div>
+            </label>
+          </div>
+
+          <button class="submit" type="submit">
+            Send my photos &amp; get a quote
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="form-mini">By sending, you agree we can contact you about your job. No spam, no marketing list.</p>
+        </div>
+
+        <div class="form-sent" id="formSent">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Got it — we'll be in touch</h3>
+          <p>WhatsApp's opened with your details. Attach a photo or two and hit send — we'll come back with a price.</p>
+          <a class="btn btn-primary" href="tel:07523280964" style="display:inline-flex;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Or call 07523 280964
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <a href="#top" class="brand" style="display:inline-flex;">
+      <img src="cwm-logo.jpg" alt="CWM Complete Waste Management" onerror="this.classList.add('fail')" />
+      <span class="logo-mark" aria-hidden="true">CWM</span>
+      <span class="brand-text">
+        <span class="b1">Complete Waste Management Ltd</span>
+        <span class="b2">Licensed waste carrier</span>
+      </span>
+    </a>
+    <div class="row">
+      <a href="tel:07523280964">07523 280964</a>
+      <a href="mailto:infocwm@icloud.com">infocwm@icloud.com</a>
+      <a href="https://www.completewastemanagement.co.uk" target="_blank" rel="noopener">completewastemanagement.co.uk</a>
+    </div>
+    <div class="legal">© <span id="yr"></span> Complete Waste Management Ltd · Covering Essex, Cambridge &amp; surrounding areas</div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="mobile-bar" role="region" aria-label="Quick contact">
+  <a class="mb-btn mb-call" href="tel:07523280964" aria-label="Call CWM">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call now
+  </a>
+  <a class="mb-btn mb-wa" href="https://wa.me/447523280964?text=Hi%20CWM%2C%20I%27ve%20got%20some%20waste%20to%20clear%20-%20can%20I%20send%20a%20photo%20for%20a%20quote%3F" target="_blank" rel="noopener" aria-label="WhatsApp CWM">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.05-.3-.15-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.45.15-.6.15-.15.3-.4.45-.6.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.7-1-2.3-.27-.6-.55-.52-.75-.53h-.65c-.2 0-.55.08-.84.4-.3.3-1.1 1.07-1.1 2.6 0 1.55 1.13 3.05 1.28 3.27.15.2 2.2 3.37 5.35 4.72.75.3 1.33.48 1.78.62.75.24 1.43.2 1.97.12.6-.1 1.8-.74 2.05-1.45.26-.7.26-1.32.18-1.45-.07-.13-.27-.2-.57-.35zM12 2C6.5 2 2 6.5 2 12c0 1.77.46 3.43 1.27 4.87L2 22l5.27-1.38A9.95 9.95 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const photoInput = document.getElementById('f-photos');
+  const uploadList = document.getElementById('uploadList');
+  if (photoInput) {
+    photoInput.addEventListener('change', function(){
+      uploadList.innerHTML = '';
+      const files = Array.from(this.files || []);
+      if (files.length === 0) return;
+      files.slice(0,6).forEach(f => {
+        const tag = document.createElement('span');
+        const name = f.name.length > 22 ? f.name.slice(0,19) + '…' : f.name;
+        tag.textContent = name;
+        uploadList.appendChild(tag);
+      });
+      if (files.length > 6) {
+        const tag = document.createElement('span');
+        tag.textContent = '+ ' + (files.length - 6) + ' more';
+        uploadList.appendChild(tag);
+      }
+    });
+  }
+
+  const form = document.getElementById('quoteForm');
+  const formInner = document.getElementById('formInner');
+  const formSent = document.getElementById('formSent');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name  = (document.getElementById('f-name').value  || '').trim();
+      const phone = (document.getElementById('f-phone').value || '').trim();
+      const need  = (document.getElementById('f-need').value  || '').trim();
+      if (!name || !phone || !need) {
+        if (!name) document.getElementById('f-name').focus();
+        else if (!phone) document.getElementById('f-phone').focus();
+        else document.getElementById('f-need').focus();
+        return;
+      }
+      const msg = "Hi CWM, I'd like a quote.\n\nName: " + name + "\nPhone: " + phone + "\n\nWhat needs clearing:\n" + need + "\n\n(I'll send photos in a moment.)";
+      const url = 'https://wa.me/447523280964?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+      formInner.style.display = 'none';
+      formSent.classList.add('show');
+      formSent.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
